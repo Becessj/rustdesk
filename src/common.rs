@@ -1241,7 +1241,7 @@ pub fn get_app_name() -> String {
 // spaces (see `validate_install_app_name`). GPA_DISPLAY_NAME is what people see.
 const GPA_APP_NAME: &str = "GuamanPomaSoporte";
 const GPA_DISPLAY_NAME: &str = "Guaman Poma Soporte";
-const GPA_SERVER: &str = "rustdesk.transformaciondigitalcusco.in";
+const GPA_SERVER: &str = "soportegpa.transformaciondigitalcusco.in";
 const GPA_SERVER_KEY: &str = "DKWWAga8e0uOH5RXtUUhCRFdODfhHYF6dxsbcPR+qFI=";
 
 pub fn get_app_display_name() -> String {
