@@ -1150,7 +1150,7 @@ pub fn main_get_app_name() -> String {
 }
 
 pub fn main_get_app_name_sync() -> SyncReturn<String> {
-    SyncReturn(get_app_name())
+    SyncReturn(crate::common::get_app_display_name())
 }
 
 pub fn main_uri_prefix_sync() -> SyncReturn<String> {
@@ -3096,6 +3096,7 @@ pub mod server_side {
         }
         #[cfg(not(debug_assertions))]
         crate::platform::android_log::initialize();
+        crate::common::apply_gpa_branding();
         if let Ok(custom_client_config) = env.get_string(&custom_client_config) {
             if !custom_client_config.is_empty() {
                 let custom_client_config: String = custom_client_config.into();

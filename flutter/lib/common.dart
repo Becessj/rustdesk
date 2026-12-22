@@ -4222,7 +4222,8 @@ List<String> getPrinterNames() {
   }
   try {
     final List<dynamic> printerNamesList = jsonDecode(printerNamesJson);
-    final appPrinterName = '$appName Printer';
+    // The driver uses the internal name, which is the display name without spaces.
+    final appPrinterName = '${appName.replaceAll(' ', '')} Printer';
     return printerNamesList
         .map((e) => e.toString())
         .where((name) => name != appPrinterName)

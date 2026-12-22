@@ -10,6 +10,7 @@ import 'package:toggle_switch/toggle_switch.dart';
 import '../../common.dart';
 import '../../common/widgets/dialog.dart';
 import '../../consts.dart';
+import '../../models/platform_model.dart';
 import '../../utils/android_documents.dart';
 
 class FileManagerPage extends StatefulWidget {
@@ -239,7 +240,7 @@ class _FileManagerPageState extends State<FileManagerPage> {
       showToast(error.toString());
       return;
     }
-    final appDir = PathUtil.join(home, appName, false);
+    final appDir = PathUtil.join(home, await bind.mainGetAppName(), false);
     final paths = [
       PathUtil.join(appDir, 'Logs', false),
       PathUtil.join(appDir, 'ScreenRecord', false),

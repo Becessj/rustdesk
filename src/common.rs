@@ -1236,6 +1236,30 @@ pub fn get_app_name() -> String {
     hbb_common::config::APP_NAME.read().unwrap().clone()
 }
 
+// Institutional build (Centro Guaman Poma de Ayala).
+// APP_NAME is used unquoted for the service, exe, registry and install paths, so it must have no
+// spaces (see `validate_install_app_name`). GPA_DISPLAY_NAME is what people see.
+const GPA_APP_NAME: &str = "GuamanPomaSoporte";
+const GPA_DISPLAY_NAME: &str = "Guaman Poma Soporte";
+const GPA_SERVER: &str = "rustdesk.guamanpoma.org";
+const GPA_SERVER_KEY: &str = "DKWWAga8e0uOH5RXtUUhCRFdODfhHYF6dxsbcPR+qFI=";
+
+pub fn get_app_display_name() -> String {
+    let name = get_app_name();
+    if name == GPA_APP_NAME {
+        GPA_DISPLAY_NAME.to_owned()
+    } else {
+        name
+    }
+}
+
+pub fn apply_gpa_branding() {
+    *config::APP_NAME.write().unwrap() = GPA_APP_NAME.to_owned();
+    let mut settings = config::DEFAULT_SETTINGS.write().unwrap();
+    settings.insert("custom-rendezvous-server".to_owned(), GPA_SERVER.to_owned());
+    settings.insert("key".to_owned(), GPA_SERVER_KEY.to_owned());
+}
+
 #[inline]
 pub fn is_rustdesk() -> bool {
     hbb_common::config::APP_NAME.read().unwrap().eq("RustDesk")
@@ -2516,6 +2540,7 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    apply_gpa_branding();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
